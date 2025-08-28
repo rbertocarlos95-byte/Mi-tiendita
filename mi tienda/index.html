@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elotes & Golosinas</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #fffbea;
+      color: #333;
+    }
+    header {
+      background: linear-gradient(90deg, #ffcc00, #ff6f00);
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    header img {
+      width: 120px;
+      border-radius: 50%;
+      margin-bottom: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+    }
+    header p {
+      font-size: 1.2rem;
+      margin-top: 10px;
+    }
+    .productos {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 40px 20px;
+    }
+    .producto {
+      background: white;
+      border-radius: 15px;
+      width: 280px;
+      padding: 15px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+    .producto:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+    .producto img {
+      width: 100%;
+      border-radius: 10px;
+    }
+    .producto h3 {
+      margin: 15px 0 5px;
+      color: #ff6f00;
+    }
+    .producto p {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #2e7d32;
+    }
+    footer {
+      background: #ffcc00;
+      padding: 20px;
+      text-align: center;
+      font-size: 1rem;
+      margin-top: 30px;
+    }
+    footer b {
+      color: #d84315;
+    }
+    /* Botón flotante de WhatsApp */
+    .whatsapp {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #25D366;
+      color: white;
+      font-size: 20px;
+      padding: 15px;
+      border-radius: 50%;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .whatsapp:hover {
+      background: #1ebe57;
+    }
+
+    /* MODAL */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 400px;
+      text-align: left;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      position: relative;
+    }
+    .close {
+      position: absolute;
+      right: 15px;
+      top: 10px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .modal h2 {
+      margin-top: 0;
+      color: #ff6f00;
+    }
+    .modal button {
+      background: #ff6f00;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      margin-top: 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .modal button:hover {
+      background: #e65100;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <!-- LOGO -->
+    <img src="c:\Users\PC\AppData\Local\Packages\5319275A.WhatsAppDesktop_cv1g1gvanyjgm\TempState\BB836C01CDC9120A9C984C525E4B1A4A\Imagen de WhatsApp 2025-08-28 a las 08.24.08_1d0bf144.jpg" alt="Logo Elotes y Golosinas">
+    <h1>🌽 Elotes & Golosinas 🌽</h1>
+    <p>¡El sabor más rico del steiner, directo a tu paladar!</p>
+  </header>
+
+  <section class="productos">
+    <div class="producto" onclick="abrirModal('Ranchitas')">
+      <img src="c:\Users\PC\Desktop\mi tienda\Imagen de WhatsApp 2025-08-28 a las 08.04.48_ce620739.jpg" alt="Ranchita naturales preparadas">
+      <h3>Ranchitas naturales preparadas</h3>
+      <p>$1.25</p>
+    </div>
+    <div class="producto" onclick="abrirModal('Jalapeños')">
+      <img src="c:\Users\PC\Desktop\mi tienda\Imagen de WhatsApp 2025-08-28 a las 08.03.40_27c48cbc.jpg" alt="Jalapeños preparados">
+      <h3>Jalapeños</h3>
+      <p>$.75</p>
+    </div>
+    <div class="producto" onclick="abrirModal('Taqueritos')">
+      <img src="c:\Users\PC\Desktop\mi tienda\Imagen de WhatsApp 2025-08-28 a las 08.02.40_af8239b4.jpg" alt="Taqueritos preparados">
+      <h3>Taqueritos chile torneado</h3>
+      <p>$1.25</p>
+    </div>
+     <div class="producto" onclick="abrirModal('Ranchitas nacho extremo')">
+      <img src="c:\Users\PC\Desktop\mi tienda\Imagen de WhatsApp 2025-08-28 a las 08.04.01_3ba03a34.jpg" alt="Ranchitas preparados">
+      <h3>Ranchitas nacho extremo</h3>
+      <p>$0 .75</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>📍 Encuéntranos en la Steiner • 📱 Pedidos al WhatsApp: <b>+503 6072 2837</b></p>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a href="https://wa.me/50312345678" class="whatsapp" target="_blank">💬</a>
+
+  <!-- MODALES -->
+  <div id="modal-elote" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="cerrarModal('Ranchitas')">&times;</span>
+      <h2>Ranchitas naturales preparadas</h2>
+      <p>Selecciona los ingredientes:</p>
+      <label><input type="checkbox"> Mayonesa</label><br>
+      <label><input type="checkbox"> Queso rallado</label><br>
+      <label><input type="checkbox"> Chile </label><br>
+      <label><input type="checkbox"> Ketchup</label><br>
+        <label><input type="checkbox"> Queso cheddar</label><br>
+      <button onclick="alert('Pedido agregado con ingredientes seleccionados')">Agregar al pedido</button>
+    </div>
+  </div>
+
+  <div id="modal-chicharron" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="cerrarModal('chicharron')">&times;</span>
+      <h2>Chicharrones con Salsita</h2>
+      <p>Selecciona los ingredientes:</p>
+      <label><input type="checkbox"> Salsa negra</label><br>
+      <label><input type="checkbox"> Salsa valentina</label><br>
+      <label><input type="checkbox"> Limón</label><br>
+      <label><input type="checkbox"> Pepino</label><br>
+      <button onclick="alert('Pedido agregado con ingredientes seleccionados')">Agregar al pedido</button>
+    </div>
+  </div>
+
+  <div id="modal-golosina" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="cerrarModal('golosina')">&times;</span>
+      <h2>Golosinas Mix</h2>
+      <p>Selecciona los ingredientes:</p>
+      <label><input type="checkbox"> Chamoy</label><br>
+      <label><input type="checkbox"> Salsa valentina</label><br>
+      <label><input type="checkbox"> Tajín</label><br>
+      <label><input type="checkbox"> Limón</label><br>
+      <button onclick="alert('Pedido agregado con ingredientes seleccionados')">Agregar al pedido</button>
+    </div>
+  </div>
+
+  <script>
+    function abrirModal(producto) {
+      document.getElementById("modal-" + producto).style.display = "flex";
+    }
+    function cerrarModal(producto) {
+      document.getElementById("modal-" + producto).style.display = "none";
+    }
+  </script>
+</body>
+</html>
